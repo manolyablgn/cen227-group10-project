@@ -1,4 +1,3 @@
-
 // 1. Henüz data.js yazılmadıysa sayfanın boş kalmaması için örnek etkinlik
 const sampleEvents = [
   {
@@ -15,62 +14,82 @@ const sampleEvents = [
 ];
 
 // 2. Sayfa yüklendiğinde çalışacak ana fonksiyon
-document.addEventListener("DOMContentLoaded", function () {
-  const container = document.getElementById("event-detail-container");
+document.addEventListener("DOMContentLoaded", () => {
+  const detailCard = document.querySelector("#eventDetailCard");
+  const eventId = Number(new URLSearchParams(window.location.search).get("id"));
+  const fallbackImage = "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80";
 
-  // URL adresinden ?id=... bilgisini oku
-  const params = new URLSearchParams(window.location.search);
-  const eventId = Number(params.get("id"));
+  const data = window.EVENTS_DATA || (typeof events !== "undefined" ? events : []);
 
-  // Arkadaşının oluşturduğu events listesi varsa onu kullan, yoksa örnek veriyi kullan
-  const eventList = (typeof events !== "undefined" && events.length > 0) ? events : sampleEvents;
-
-  // ID eşleşen etkinliği bul, URL'de ID yoksa ilk etkinliği göster
-  const event = eventId ? eventList.find(item => item.id === eventId) : eventList[0];
-
-  // Etkinlik bulunamazsa uyarı göster
-  if (!event) {
-    container.innerHTML = "<p>Event not found. <a href='index.html'>Go back to events</a></p>";
+  if (!eventId) {
+    showError("Etkinlik seçilmedi", "Etkinlikler sayfasından bir etkinlik seçin.");
     return;
   }
 
-  // Seçilen etkinliğin bilgilerini HTML içine yerleştir
-  container.innerHTML = `
-    <div class="detail-layout">
-      <div class="poster-box">
-        <span class="category-tag">${event.category}</span>
-        <img src="${event.image}" alt="${event.title}" />
+  const event = data.find((item) => Number(item.id) === eventId);
+
+  if (!event) {
+    showError("Etkinlik bulunamadı", "Geçersiz etkinlik bağlantısı. Lütfen etkinlikler sayfasından tekrar seçim yapın.");
+    return;
+  }
+
+  const title = event.ad || event.title || event.name || "Etkinlik";
+  const artist = event.sanatci || event.artist || event.sanatciAdi || "Sanatçı bilgisi yok";
+  const city = event.sehir || event.city || "Şehir bilgisi yok";
+  const date = event.tarih || event.date || "";
+  const time = event.saat || event.time || "";
+  const venue = event.mekan || event.venue || "";
+  const description = event.aciklama || event.description || "Bu etkinlik için ayrıntılı açıklama bulunmuyor.";
+  const image = event.gorsel || event.image || fallbackImage;
+  const categories = event.biletKategorileri || event.ticketCategories || event.categories || [];
+  const prices = categories.map((item) => Number(item.fiyat ?? item.price)).filter((price) => !Number.isNaN(price));
+  const lowestPrice = prices.length ? Math.min(...prices) : (event.fiyat ?? event.price ?? 0);
+
+  const formattedDate = date
+    ? new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(String(date).includes("T") ? date : `${date}T00:00:00`))
+    : "Tarih bilgisi yok";
+
+  detailCard.innerHTML = `
+    <img class="detail-image" src="${image}" alt="${title}" onerror="this.onerror=null;this.src='${fallbackImage}'">
+    <div class="detail-content">
+      <div>
+        <span class="detail-city">${city}</span>
+        <h1 class="detail-title">${title}</h1>
+        <p class="detail-artist">${artist}</p>
+        <p class="detail-description">${description}</p>
+        <div class="info-grid">
+          <div class="info-box">
+            <span class="info-label">Tarih</span>
+            <strong class="info-value">${formattedDate}</strong>
+          </div>
+          <div class="info-box">
+            <span class="info-label">Saat</span>
+            <strong class="info-value">${time || "Saat bilgisi yok"}</strong>
+          </div>
+          <div class="info-box full">
+            <span class="info-label">Mekan</span>
+            <strong class="info-value">${venue || "Mekan bilgisi yok"}</strong>
+          </div>
+        </div>
       </div>
-
-      <div class="info-box">
+      <div class="detail-footer">
         <div>
-          <h1>${event.title}</h1>
-          <p class="description">${event.description}</p>
+          <span class="price-label">Başlangıç fiyatı</span>
+          <span class="price-value">${Number(lowestPrice).toLocaleString("tr-TR")} TL</span>
         </div>
-
-        <div class="meta-list">
-          <div class="meta-item">
-            <small>Date</small>
-            <strong>${event.date}</strong>
-          </div>
-          <div class="meta-item">
-            <small>Time</small>
-            <strong>${event.time}</strong>
-          </div>
-          <div class="meta-item full-width">
-            <small>Venue</small>
-            <strong>${event.venue}</strong>
-          </div>
-        </div>
-
-        <div class="action-bar">
-          <div>
-            <span class="price-label">Starting Price</span>
-            <span class="price-value">${event.price}</span>
-          </div>
-          <a href="booking.html?id=${event.id}" class="btn">Book Ticket →</a>
-        </div>
+        <a class="detail-buy-btn" href="form.html?id=${eventId}">Bilet Al →</a>
       </div>
     </div>
   `;
+
+  function showError(titleText, message) {
+    detailCard.classList.add("detail-error-card");
+    detailCard.innerHTML = `
+      <div class="detail-error">
+        <h1>${titleText}</h1>
+        <p>${message}</p>
+        <a class="back-link" href="index.html">← Etkinliklere Dön</a>
+      </div>
+    `;
+  }
 });

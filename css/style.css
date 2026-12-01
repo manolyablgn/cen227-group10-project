@@ -10,6 +10,11 @@
     --text-main: #ffffff;
     --text-muted: #94a3b8;
     --border-color: rgba(255,255,255,0.1);
+    --navy: #172033;
+    --blue: #4f46e8;
+    --bg: #eef2f6;
+    --border: #dbe3ed;
+    --muted: #64748b;
 }
 
 /*temel sıfırlama(tarayıcının kafasına göre koyduğu iç ve dış boşluklar) */
@@ -30,9 +35,16 @@ body{
 /*ortak üst menü (navbar)*/
 
 .navbar {
-    background-color: var(--bg-card);
+    background-color: #0f172a;
     border-bottom: 1px solid var(--border-color);
     padding: 1rem 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-inner {
+    width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -66,6 +78,13 @@ body{
     color: var(--text-main);
 }
 
+.navbar .brand {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
 /*şehir/kategori şeridi*/
 
 .city-strip{
@@ -91,7 +110,7 @@ body{
 
 .container{
     max-width:1100px;
-    margin: 2rem auto;
+    margin: 0 auto;
     padding: 0 1.5rem;
 }
 
