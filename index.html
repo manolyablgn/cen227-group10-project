@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etkinlikler | BiletinBurada</title>
+  <link rel="stylesheet" href="css/liste.css?v=3">
+</head>
+<body>
+  <nav class="navbar" aria-label="Ana navigasyon">
+    <div class="navbar-inner">
+      <a class="brand" href="index.html">BiletinBurada</a>
+      <div class="nav-links">
+        <a class="active" href="index.html">Etkinlikler</a>
+        <a href="categories.html">Biletlerim</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <p class="event-city">Yaklaşan etkinlikler</p>
+      <h1 class="page-title">Sahne seni bekliyor</h1>
+      <p class="page-subtitle">Sevdiğin sanatçıları keşfet, detayları incele ve biletini hemen al.</p>
+    </header>
+
+    <section class="toolbar" aria-label="Etkinlik filtreleri">
+      <input id="searchInput" type="search" placeholder="Etkinlik, sanatçı veya mekan ara" aria-label="Etkinlik ara">
+      <select id="cityFilter" aria-label="Şehir seç">
+        <option value="">Tüm şehirler</option>
+      </select>
+    </section>
+
+    <section id="eventGrid" class="event-grid" aria-live="polite"></section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/liste.js"></script>
+</body>
+</html>
