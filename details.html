@@ -1,41 +1,30 @@
 
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Event Details | StagePass</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/details.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etkinlik Detayı | BiletinBurada</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/details.css">
 </head>
 <body>
-  <!-- Ortak Üst Menü -->
-  <nav class="navbar">
-    <a href="index.html" class="logo">Stage<span>Pass</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html">Events</a></li>
-      <li><a href="details.html" class="active">Event Details</a></li>
-      <li><a href="booking.html">Book Ticket</a></li>
-      <li><a href="categories.html">Ticket Categories</a></li>
-    </ul>
+
+  <nav class="navbar" aria-label="Ana navigasyon">
+    <div class="navbar-inner">
+      <a class="brand" href="index.html">BiletinBurada</a>
+      <div class="nav-links">
+        <a href="index.html">Etkinlikler</a>
+        <a href="categories.html">Biletlerim</a>
+      </div>
+    </div>
   </nav>
 
-  <!-- Şehir Şeridi -->
-  <div class="city-strip">
-    <span>Istanbul</span>
-    <span>Ankara</span>
-    <span>Izmir</span>
-    <span>Adana</span>
-    <span>Antalya</span>
-  </div>
-
-  <!-- Ana İçerik -->
   <main class="container">
-    <a href="index.html" class="back-link">← Back to Events</a>
+    <a href="index.html" class="back-link">← Etkinliklere Dön</a>
 
-    <section id="event-detail-container">
-      <!-- JavaScript seçilen etkinliği buraya ekleyecek -->
-    </section>
+    <section id="eventDetailCard" class="detail-card">
+      </section>
   </main>
 
   <script src="js/data.js"></script>
