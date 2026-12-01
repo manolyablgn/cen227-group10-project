@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilet Kategorileri | BiletinBurada</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/categories.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Ana navigasyon">
+    <div class="navbar-inner">
+      <a class="brand" href="index.html">Biletin<span>Burada</span></a>
+      <div class="nav-links">
+        <a href="index.html">Etkinlikler</a>
+        <a class="active" href="categories.html">Biletlerim</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container categories-page">
+    <header class="page-header">
+      <p class="page-label">Fiyat ve kontenjan</p>
+      <h1>Bilet Kategorileri</h1>
+      <p>Etkinliklerin bilet seçeneklerini ve satın aldığın biletleri burada görebilirsin.</p>
+    </header>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Etkinlik</th>
+            <th>Tarih</th>
+            <th>Şehir</th>
+            <th>Kategori</th>
+            <th class="num">Fiyat</th>
+            <th class="num">Kontenjan</th>
+          </tr>
+        </thead>
+        <tbody id="category-body"></tbody>
+      </table>
+    </div>
+
+    <h2>Satın Alınan Biletler</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Ad Soyad</th>
+            <th>Etkinlik</th>
+            <th>Kategori</th>
+            <th class="num">Adet</th>
+            <th class="num">Birim Fiyat</th>
+            <th class="num">Tutar</th>
+          </tr>
+        </thead>
+        <tbody id="ticket-body"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5">Toplam Tutar</td>
+            <td class="num event-price" id="total-price">0 ₺</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/categories.js"></script>
+</body>
+</html>
