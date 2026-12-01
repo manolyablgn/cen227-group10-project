@@ -1,0 +1,165 @@
+/* renk paleti ve ortak degiskenler*/
+
+:root {
+    --bg-dark: #0e0d15;
+    --bg-card: #171522;
+    --bg-box: #211e30;
+    --primary: #8b5cf6;
+    --primary-hover: #7c3aed;
+    --accent-price: #c084fc;
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    --border-color: rgba(255,255,255,0.1);
+    --navy: #172033;
+    --blue: #4f46e8;
+    --bg: #eef2f6;
+    --border: #dbe3ed;
+    --muted: #64748b;
+}
+
+/*temel sıfırlama(tarayıcının kafasına göre koyduğu iç ve dış boşluklar) */
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+}
+
+body{
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/*ortak üst menü (navbar)*/
+
+.navbar {
+    background-color: #0f172a;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-inner {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.navbar .logo span {
+    color: var(--primary);
+}
+
+.navbar .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navbar .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active{
+    color: var(--text-main);
+}
+
+.navbar .brand {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.navbar .brand span {
+    color: var(--primary);
+}
+
+/*şehir/kategori şeridi*/
+
+.city-strip{
+    background-color: var(--bg-box);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.65rem 6%;
+    display:flex;
+    justify-content: center;
+    gap:1.5rem;
+    flex-wrap: wrap;
+    font-size:0.9rem;
+    color: var(--text-muted);
+
+}
+
+.city-strip span::before{
+    content: ". ";
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/*ortak sayfa kapsayıcısı ve buton*/
+
+.container{
+    max-width:1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.btn{
+    display: inline-block;
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border:none;
+    border-radius: 999px;
+    font-size:0.95rem;
+    font-weight:600;
+    text-decoration:none;
+    cursor: pointer;
+}
+
+.btn:hover{
+    background-color: var(--primary-hover);
+}
+
+/*dikey poster kartı(ana sayfa ve detay için)*/
+
+.event-card{
+    background-color: var(--bg-card);
+    border:1px solid var(--border-color);
+    border-radius:14px;
+    overflow:hidden;
+}
+
+.event-price{
+    color: var(--accent-price);
+    font-weight:700;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

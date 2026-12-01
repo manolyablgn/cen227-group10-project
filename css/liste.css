@@ -1,0 +1,146 @@
+@import url("./style.css");
+
+.hero {
+  margin-top: 44px;
+  margin-bottom: 28px;
+}
+
+.hero .event-city {
+  color: #c084fc;
+}
+
+.hero .page-title {
+  color: #ffffff;
+}
+
+.hero .page-subtitle {
+  color: #ffffff;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 220px;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.toolbar input,
+.toolbar select {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: #ffffff;
+  color: var(--navy);
+  font: inherit;
+}
+
+.toolbar input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.event-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(16, 24, 40, 0.08);
+  transition: 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(16, 24, 40, 0.13);
+}
+
+.event-card img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.event-body {
+  padding: 18px;
+}
+
+.event-city {
+  color: var(--blue);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.event-card .event-city {
+  color: #d12222;
+  font-size: 0.82rem;
+}
+
+.event-card h2,
+.event-card .event-meta,
+.event-card .event-footer {
+  color: #d12222;
+}
+
+.event-card .event-city,
+.event-card h2,
+.event-card .event-meta,
+.event-card .event-footer,
+.event-card .event-footer .event-city {
+  color: #d12222 !important;
+}
+
+.event-body h2 {
+  margin: 8px 0 6px;
+  color: var(--navy);
+  font-size: 1.25rem;
+}
+
+.event-meta {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.event-footer {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 48px 20px;
+  text-align: center;
+  color: #ffffff;
+  background: #211e30;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+}
+
+@media (max-width: 900px) {
+  .event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .event-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
