@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <span class="price-label">Başlangıç fiyatı</span>
           <span class="price-value">${Number(lowestPrice).toLocaleString("tr-TR")} TL</span>
         </div>
-        <a class="detail-buy-btn" href="form.html?id=${eventId}">Bilet Al →</a>
+        <a class="detail-buy-btn" href="booking.html?id=${eventId}">Bilet Al →</a>
       </div>
     </div>
   `;
