@@ -1,130 +1,128 @@
 .back-link {
   display: inline-block;
-  color: var(--text-muted);
+  margin-bottom: 18px;
+  color: var(--blue);
   text-decoration: none;
-  margin-bottom: 1.25rem;
+  font-weight: 600;
   font-size: 0.95rem;
 }
 
 .back-link:hover {
-  color: var(--text-main);
+  text-decoration: underline;
 }
 
-/* Ana İki Sütunlu Detay Kartı */
-.detail-layout {
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 2rem;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
+.detail-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 1.75rem;
-}
-
-/* Sol Dikey Poster Alanı */
-.poster-box {
-  position: relative;
-  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(16, 24, 40, 0.08);
   overflow: hidden;
-  height: 420px;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
 }
 
-.poster-box img {
+.detail-image {
   width: 100%;
   height: 100%;
+  min-height: 360px;
   object-fit: cover;
+  display: block;
 }
 
-.category-tag {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background-color: var(--bg-dark);
-  color: var(--accent-price);
-  border: 1px solid var(--primary);
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-/* Sağ Bilgi Alanı */
-.info-box {
+.detail-content {
+  padding: 28px 32px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
 }
 
-.info-box h1 {
-  font-size: 1.9rem;
-  margin-bottom: 0.5rem;
-}
-
-.description {
-  color: var(--text-muted);
-  font-size: 0.98rem;
-}
-
-/* Tarih, Saat ve Mekan Kutuları */
-.meta-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.9rem;
-}
-
-.meta-item {
-  background-color: var(--bg-box);
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
-  padding: 0.8rem 1rem;
-}
-
-.meta-item small {
-  display: block;
-  color: var(--text-muted);
-  font-size: 0.75rem;
+.detail-city {
+  color: var(--blue);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.meta-item strong {
+.detail-title {
+  color: var(--navy);
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 6px 0 4px;
+}
+
+.detail-artist {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin-bottom: 20px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.info-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.info-box.full {
+  grid-column: 1 / -1;
+}
+
+.info-label {
   display: block;
-  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.info-value {
+  color: var(--navy);
+  font-weight: 600;
   font-size: 0.95rem;
 }
 
-.meta-item.full-width {
-  grid-column: span 2;
+.detail-description {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
 }
 
-/* Alt Fiyat ve Buton Satırı */
-.action-bar {
+.detail-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-color);
+  justify-content: space-between;
 }
 
 .price-label {
   display: block;
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: var(--muted);
 }
 
 .price-value {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 800;
-  color: var(--accent-price);
+  color: var(--navy);
 }
 
-/* Mobil Uyum */
 @media (max-width: 768px) {
-  .detail-layout {
+  .detail-card {
     grid-template-columns: 1fr;
   }
-  .poster-box {
-    height: 340px;
+
+  .detail-image {
+    min-height: 240px;
   }
 }
-
