@@ -69,8 +69,24 @@ function findEvent(eventId) {
 function showEventSummary(event) {
   document.getElementById("event-name").textContent =
     event[CONFIG.fields.name];
-  document.getElementById("event-date").textContent =
-    event[CONFIG.fields.date];
+
+  const rawDate = event[CONFIG.fields.date] ?? "";
+  const dateText = String(rawDate);
+  const dateValue = dateText.includes("T")
+    ? dateText
+    : `${dateText}T00:00:00`;
+  const parsedDate = dateText ? new Date(dateValue) : null;
+
+  const formattedDate =
+    parsedDate && !Number.isNaN(parsedDate.getTime())
+      ? new Intl.DateTimeFormat("tr-TR", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(parsedDate)
+      : rawDate;
+
+  document.getElementById("event-date").textContent = formattedDate;
   document.getElementById("event-venue").textContent =
     event[CONFIG.fields.venue];
 }
