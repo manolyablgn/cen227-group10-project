@@ -1,6 +1,6 @@
 const CONFIG = {
   getEvents: () => (typeof events !== "undefined" ? events : SAMPLE_EVENTS),
-  fields: { id: "id", name: "ad", date: "tarih", venue: "mekan", categories: "kategoriler" },
+  fields: { id: "id", name: "ad", date: "tarih", venue: "mekan", categories: "biletKategorileri" },
   categoryFields: { name: "ad", price: "fiyat" },
   storageKey: "biletler",
   listPage: "index.html",

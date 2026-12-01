@@ -127,3 +127,16 @@
     padding: 16px;
   }
 }
+
+#booking-form {
+  color: #1f2937;
+}
+
+#booking-form input,
+#booking-form select {
+  color: #1f2937;
+}
+
+#booking-form .field-error {
+  color: #c62828;
+}
