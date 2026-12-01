@@ -85,6 +85,10 @@ body{
     font-weight: 800;
 }
 
+.navbar .brand span {
+    color: var(--primary);
+}
+
 /*şehir/kategori şeridi*/
 
 .city-strip{
