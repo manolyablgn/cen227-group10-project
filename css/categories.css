@@ -65,3 +65,59 @@
   text-align: center;
   color: var(--text-muted);
 }
+
+/* Tıklanabilir sütun başlıkları */
+.sort-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sort-btn::after {
+  content: " ↕";
+  opacity: 0.4;
+}
+
+.sort-btn:hover {
+  color: var(--text-main);
+}
+
+th[aria-sort="ascending"] .sort-btn::after {
+  content: " ↑";
+  opacity: 1;
+  color: var(--accent-price);
+}
+
+th[aria-sort="descending"] .sort-btn::after {
+  content: " ↓";
+  opacity: 1;
+  color: var(--accent-price);
+}
+
+/* İptal butonları */
+.cancel-btn,
+.clear-btn {
+  background: none;
+  border: 1px solid #f87171;
+  border-radius: 999px;
+  color: #f87171;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.3rem 0.9rem;
+}
+
+.cancel-btn:hover,
+.clear-btn:hover {
+  background-color: #f87171;
+  color: #0e0d15;
+}
+
+.clear-btn {
+  margin-top: 1rem;
+  padding: 0.5rem 1.2rem;
+}
