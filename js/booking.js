@@ -340,7 +340,9 @@ function showSuccess() {
     'Biletiniz başarıyla kaydedildi. ' +
     `<a href="${CONFIG.tablePage}">Bilet kategorileri sayfasına git</a>`;
   successMessage.hidden = false;
+  successMessage.scrollIntoView({ behavior: "smooth", block: "center" });
 }
+
 
 function handleSubmit(event) {
   event.preventDefault();
