@@ -1,0 +1,142 @@
+.booking-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.booking-event-summary {
+  margin-bottom: 24px;
+}
+
+.booking-event-summary h1 {
+  margin-bottom: 8px;
+}
+
+.booking-event-summary h2 {
+  margin: 0 0 12px;
+}
+
+.booking-event-summary p {
+  margin: 4px 0;
+}
+
+#booking-form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: #555;
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
+}
+
+.form-field input.is-invalid,
+.form-field select.is-invalid {
+  border: 2px solid #c62828;
+}
+
+.field-error {
+  min-height: 18px;
+  color: #c62828;
+  font-size: 14px;
+  margin-bottom: 0.75rem;
+}
+
+.terms-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terms-control input {
+  width: 18px;
+  min-height: 18px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.terms-control label {
+  font-weight: 400;
+}
+
+.booking-total {
+  margin: 4px 0;
+  font-size: 18px;
+}
+
+.booking-message {
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.booking-message a {
+  font-weight: 600;
+}
+
+.booking-success {
+  border-color: #2e7d32;
+  color: #1b5e20;
+  background: #e8f5e9;
+}
+
+#booking-form button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .booking-page {
+    padding: 16px 12px 32px;
+  }
+
+  #booking-form {
+    padding: 16px;
+  }
+}
+
+#booking-form {
+  color: #1f2937;
+}
+
+#booking-form input,
+#booking-form select {
+  color: #1f2937;
+}
+
+#booking-form .field-error {
+  color: #c62828;
+}

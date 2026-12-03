@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilet Satın Al</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Ana navigasyon">
+    <div class="navbar-inner">
+      <a class="brand" href="index.html">Biletin<span>Burada</span></a>
+      <div class="nav-links">
+        <a href="index.html">Etkinlikler</a>
+        <a href="categories.html">Biletlerim</a>
+      </div>
+    </div>
+  </nav>
+  </header>
+
+  <main class="booking-page">
+    <section id="event-not-found" class="booking-message" hidden aria-live="polite">
+      <h1>Etkinlik bulunamadı</h1>
+      <p>Satın alma işlemi için geçerli bir etkinlik seçmelisiniz.</p>
+      <a href="index.html">Etkinlik listesine dön</a>
+    </section>
+
+    <section id="booking-content" hidden>
+      <div class="booking-event-summary">
+        <h1>Bilet Satın Al</h1>
+        <h2 id="event-name"></h2>
+        <p><strong>Tarih:</strong> <span id="event-date"></span></p>
+        <p><strong>Mekân:</strong> <span id="event-venue"></span></p>
+      </div>
+
+      <div id="booking-success" class="booking-message booking-success" hidden aria-live="polite"></div>
+
+      <form id="booking-form" novalidate>
+        <div class="form-field">
+          <label for="full-name">Ad soyad</label>
+          <input
+            type="text"
+            id="full-name"
+            name="adSoyad"
+            autocomplete="name"
+            aria-describedby="full-name-error"
+            required
+          >
+          <small id="full-name-error" class="field-error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="email">E-posta</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            aria-describedby="email-error"
+            required
+          >
+          <small id="email-error" class="field-error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="phone">Telefon</label>
+          <input
+            type="tel"
+            id="phone"
+            name="telefon"
+            inputmode="numeric"
+            autocomplete="tel"
+            placeholder="05XXXXXXXXX"
+            aria-describedby="phone-error"
+            required
+          >
+          <small id="phone-error" class="field-error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="ticket-category">Bilet kategorisi</label>
+          <select
+            id="ticket-category"
+            name="kategori"
+            aria-describedby="ticket-category-error"
+            required
+          >
+            <option value="">Kategori seçin</option>
+          </select>
+          <small id="ticket-category-error" class="field-error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="ticket-quantity">Bilet adedi</label>
+          <input
+            type="number"
+            id="ticket-quantity"
+            name="adet"
+            min="1"
+            max="10"
+            value="1"
+            aria-describedby="ticket-quantity-error"
+            required
+          >
+          <small id="ticket-quantity-error" class="field-error" aria-live="polite"></small>
+        </div>
+
+        <p class="booking-total">
+          Toplam tutar: <strong id="total-price">0 TL</strong>
+        </p>
+
+        <div class="form-field">
+          <div class="terms-control">
+            <input
+              type="checkbox"
+              id="accept-terms"
+              name="sartlariKabul"
+              aria-describedby="accept-terms-error"
+              required
+            >
+            <label for="accept-terms">Satış şartlarını kabul ediyorum.</label>
+          </div>
+          <small id="accept-terms-error" class="field-error" aria-live="polite"></small>
+        </div>
+
+        <button type="submit">Bilet satın al</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>
